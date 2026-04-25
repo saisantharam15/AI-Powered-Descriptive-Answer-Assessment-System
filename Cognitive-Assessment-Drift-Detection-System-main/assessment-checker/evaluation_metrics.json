@@ -1,0 +1,26 @@
+{
+    "classification_metrics": {
+        "accuracy": 0.9,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "specificity": 0.75,
+        "f1_score": 0.9231,
+        "error_rate": 0.1,
+        "cohen_kappa": 0.7826
+    },
+    "regression_metrics": {
+        "mae": 0.244,
+        "mse": 0.0816,
+        "rmse": 0.2857,
+        "mape": 17.3333
+    },
+    "confusion_matrix": {
+        "TN": 3,
+        "FP": 1,
+        "FN": 0,
+        "TP": 6
+    },
+    "sample_count": 10,
+    "threshold": 0.5,
+    "timestamp": "2026-02-27T18:10:50.394680"
+}

@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header p {
+    margin: 6px 0;
+}
+
+.meta {
+    color: #374151;
+    font-size: 14px;
+}
+
+.kpi-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-card h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #1f2937;
+}
+
+.kpi-card p {
+    margin: 10px 0 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.charts-grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 16px;
+}
+
+.panel {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.panel h3 {
+    margin: 0 0 12px;
+}
+
+.confusion-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.confusion-table th,
+.confusion-table td {
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    padding: 10px;
+}
+
+.confusion-table th {
+    background: #f9fafb;
+}

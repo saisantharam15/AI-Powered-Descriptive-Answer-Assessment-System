@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Assessment Checker</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">AC</div>
+        <div>
+          <h1>Assessment Checker</h1>
+          <p>Compare answer key vs student answer and generate an explainable score.</p>
+        </div>
+      </div>
+      <div class="pill">Rubric-based • Explainable • Fast</div>
+    </header>
+
+    <main class="shell">
+      <section class="card">
+        <form method="POST" action="/grade" class="form">
+          <div class="row">
+            <div class="field">
+              <label for="max_marks">Max Marks</label>
+              <input id="max_marks" type="number" name="max_marks" value="10" step="0.5" min="1"/>
+              <div class="hint">Example: 5, 10, 15…</div>
+            </div>
+
+            <div class="field">
+              <label for="mode">Scoring Mode</label>
+              <select id="mode" name="mode" disabled>
+                <option selected>Embedding + Coverage (current)</option>
+              </select>
+              <div class="hint">You can add GPT-rubric mode later.</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="answer_key">Answer Key (Teacher)</label>
+              <textarea id="answer_key" name="answer_key" rows="12"
+                placeholder="Paste the ideal answer or bullet points..."></textarea>
+              <div class="hint">Tip: Use bullets/numbering to get better rubric points.</div>
+            </div>
+
+            <div class="field">
+              <label for="student_answer">Student Answer</label>
+              <textarea id="student_answer" name="student_answer" rows="12"
+                placeholder="Paste the student's answer..."></textarea>
+              <div class="hint">Paraphrases are supported via semantic similarity.</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Grade Answer</button>
+            <button type="button" class="btn ghost" onclick="demoFill()">Try Demo</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card subtle">
+        <h2>How scoring works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="stepNum">1</div>
+            <div>
+              <div class="stepTitle">Build rubric points</div>
+              <div class="stepText">Answer key is split into key points.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="stepNum">2</div>
+            <div>
+              <div class="stepTitle">Check coverage</div>
+              <div class="stepText">Each point is matched semantically against the student answer.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="stepNum">3</div>
+            <div>
+              <div class="stepTitle">Compute final score</div>
+              <div class="stepText">Coverage + overall similarity with anti-gaming penalty.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© Assessment Checker</span>
+      <span class="muted">Built with Flask</span>
+    </footer>
+  </div>
+
+  <script>
+    function demoFill() {
+      const key = `DNA primary structure is the sequence of nucleotides (A, T, G, C).
+Secondary structure refers to local patterns formed due to base pairing and interactions.
+Examples include hairpins, loops, and stems.
+Secondary structure is important for function and stability.`;
+
+      const ans = `Primary structure means the order of bases in DNA. Secondary structure is how the strand folds locally because of base pairing, like stem-loop or hairpin structures. This folding affects stability and function.`;
+
+      document.getElementById('answer_key').value = key;
+      document.getElementById('student_answer').value = ans;
+      document.getElementById('max_marks').value = 10;
+    }
+  </script>
+</body>
+</html>

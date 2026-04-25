@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Result • Assessment Checker</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">AC</div>
+        <div>
+          <h1>Result</h1>
+          <p>Score + explainable breakdown.</p>
+        </div>
+      </div>
+      <a class="btn ghost" href="/">← Grade another</a>
+    </header>
+
+    <main class="shell">
+      <section class="card">
+        <div class="metrics">
+          <div class="metric main">
+            <div class="label">Score</div>
+            <div class="score">{{ result.score }} <span class="muted">/ {{ result.max_marks }}</span></div>
+            <div class="bar">
+              <div class="fill" style="width: {{ (result.score / result.max_marks * 100) if result.max_marks else 0 }}%;"></div>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="label">Semantic Similarity</div>
+            <div class="value">{{ result.similarity }}</div>
+            <div class="hint">Overall meaning match</div>
+          </div>
+
+          <div class="metric">
+            <div class="label">Coverage</div>
+            <div class="value">{{ result.coverage_ratio }}</div>
+            <div class="hint">Rubric point match</div>
+          </div>
+
+          <div class="metric">
+            <div class="label">Penalty</div>
+            <div class="value">{{ result.penalty }}</div>
+            <div class="hint">Anti-gaming</div>
+          </div>
+        </div>
+
+        <div class="metaRow">
+          <div class="chip">Word count: {{ result.word_count }}</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Feedback</h2>
+        <ul class="list">
+          {% for f in result.feedback %}
+            <li>{{ f }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="tableHeader">
+          <h2>Point-wise Rubric Check</h2>
+          <div class="muted">Each point is matched semantically against the best student sentence</div>
+        </div>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:52px;">#</th>
+                <th>Rubric Point</th>
+                <th>Best Evidence (from student answer)</th>
+                <th style="width:120px;">Similarity</th>
+                <th style="width:110px;">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in result.point_results %}
+              <tr>
+                <td class="mono">{{ loop.index }}</td>
+                <td>{{ r.point }}</td>
+                <td class="evidence">{{ r.evidence }}</td>
+                <td class="mono">{{ r.similarity }}</td>
+                <td>
+                  <span class="badge {{ r.verdict }}">{{ r.verdict }}</span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hint" style="margin-top:10px;">
+          Evidence shows the student sentence that most closely matched each rubric point.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© Assessment Checker</span>
+      <span class="muted">Explainable scoring</span>
+    </footer>
+  </div>
+</body>
+</html>

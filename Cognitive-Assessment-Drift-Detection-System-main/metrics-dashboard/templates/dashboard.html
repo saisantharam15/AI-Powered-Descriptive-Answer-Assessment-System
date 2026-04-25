@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Metrics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Project Review Metrics Dashboard</h1>
+            <p>Accuracy, Precision, Recall, F1 Score, Error Rate and Confusion Matrix</p>
+            <p class="meta">Samples: {{ snapshot.sample_count }} | Threshold: {{ snapshot.threshold }}</p>
+        </header>
+
+        <section class="kpi-grid">
+            <article class="kpi-card"><h2>Accuracy</h2><p>{{ rates['Accuracy'] }}%</p></article>
+            <article class="kpi-card"><h2>Precision</h2><p>{{ rates['Precision'] }}%</p></article>
+            <article class="kpi-card"><h2>Recall</h2><p>{{ rates['Recall'] }}%</p></article>
+            <article class="kpi-card"><h2>F1 Score</h2><p>{{ rates['F1 Score'] }}%</p></article>
+            <article class="kpi-card"><h2>Error Rate</h2><p>{{ rates['Error Rate'] }}%</p></article>
+        </section>
+
+        <section class="charts-grid">
+            <article class="panel">
+                <h3>Classification Metrics</h3>
+                <canvas id="metricsBar"></canvas>
+            </article>
+
+            <article class="panel">
+                <h3>Correct vs Error</h3>
+                <canvas id="errorDonut"></canvas>
+            </article>
+
+            <article class="panel">
+                <h3>Confusion Matrix (Counts)</h3>
+                <table class="confusion-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Predicted 0</th>
+                            <th>Predicted 1</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Actual 0</th>
+                            <td>{{ confusion[0][0] }}</td>
+                            <td>{{ confusion[0][1] }}</td>
+                        </tr>
+                        <tr>
+                            <th>Actual 1</th>
+                            <td>{{ confusion[1][0] }}</td>
+                            <td>{{ confusion[1][1] }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <article class="panel">
+                <h3>Predicted Score Trend</h3>
+                <canvas id="scoreLine"></canvas>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const metricsData = {{ rates | tojson }};
+        const scoreSeries = {{ score_series | tojson }};
+
+        new Chart(document.getElementById('metricsBar'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(metricsData),
+                datasets: [{
+                    label: 'Percentage',
+                    data: Object.values(metricsData),
+                    backgroundColor: ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444']
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('errorDonut'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Correct', 'Error'],
+                datasets: [{
+                    data: [metricsData['Accuracy'], metricsData['Error Rate']],
+                    backgroundColor: ['#22c55e', '#ef4444']
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('scoreLine'), {
+            type: 'line',
+            data: {
+                labels: scoreSeries.map((_, i) => `Sample ${i + 1}`),
+                datasets: [{
+                    label: 'Predicted Score',
+                    data: scoreSeries,
+                    fill: false,
+                    borderColor: '#2563eb',
+                    tension: 0.2
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 1
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
